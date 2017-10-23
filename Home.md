@@ -1,3 +1,4 @@
+Start project
 ```
 mkdir test-rebase
 cd $_
@@ -9,7 +10,7 @@ git remote add origin git@github.com:VovanR/test-rebase.git
 git push -u origin master
 ```
 
-Start Feature 1
+Start **Feature 1**
 ```
 git checkout -b feature1
 echo -e 'Edited in feature\n  * feature 1\n' >> README.md
@@ -18,7 +19,7 @@ git push
 ```
 Open [pull request 1](https://github.com/VovanR/test-rebase/pull/1)
 
-Start Feature 2
+Start **Feature 2** (depends by **Feature 1**)
 ```
 git checkout -
 git checkout -b feature2
@@ -28,12 +29,13 @@ git commit -am "Update readme with feature 2"
 git push
 ```
 
-Merge [pull request 1](https://github.com/VovanR/test-rebase/pull/1)
+Merge [Pull request 1](https://github.com/VovanR/test-rebase/pull/1)
+Rebase **Feature 2**
 ```
 git checkout feature2
 git remote update
 git pull --rebase origin master
 git push -f
 ```
-Merge [pull request 2](https://github.com/VovanR/test-rebase/pull/2)
+Merge [Pull request 2](https://github.com/VovanR/test-rebase/pull/2)
 
